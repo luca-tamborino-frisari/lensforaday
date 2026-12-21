@@ -2,6 +2,9 @@
  * LensForADay — configurazione runtime.
  * Modifica questo file anche dopo il deploy: non richiede rebuild se usi i file statici in /public.
  *
+ * PREVIEW GitHub Pages: form in modalità test (mock), Pixel/analytics disattivati.
+ * Non inserire ID reali né endpoint di produzione finché il sito non è in lancio.
+ *
  * formEndpoint: URL Formspree, Tally o Google Apps Script.
  *   Lascia vuoto per il mock locale (mostra successo e stampa il JSON in console).
  * formProvider: "mock" | "formspree" | "tally" | "apps-script"
