@@ -184,6 +184,7 @@ p {
 
 /* Wordmark & LFD Monogram (Cormorant Garamond, pure B/W) */
 .wordmark {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -202,7 +203,7 @@ p {
 }
 
 .wordmark .fora {
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   color: var(--graphite);
 }
