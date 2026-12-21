@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Prenota le date — LensForADay</title>
+    <meta name="description" content="Pre-prenota smart glasses a noleggio: scegli date, quantità e consegna. Nessun pagamento in questa fase." />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/booking.css" />
+  </head>
+  <body class="booking-body">
+    <a class="skip-link" href="#booking-main">Vai al modulo</a>
+    <header class="booking-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="./index.html" aria-label="LensForADay, home">
+          <span class="lens">Lens</span><span class="fora">ForA</span><span class="day">Day</span>
+        </a>
+        <a class="booking-close" href="./index.html">Chiudi</a>
+      </div>
+      <div class="wrap progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">Passo 1 di 5</span>
+          <span>Pre-prenotazione senza pagamento</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+        <ol class="progress-list" id="progress-list"></ol>
+      </div>
+    </header>
+
+    <main id="booking-main" class="wrap booking-layout">
+      <div class="booking-panel">
+        <section data-step="1">
+          <p class="eyebrow">Passo 1</p>
+          <h1>Per chi è il noleggio?</h1>
+          <p>Scegli il percorso. Per eventi e aziende puoi configurare più paia.</p>
+          <div class="choice-grid three">
+            <button type="button" class="choice" data-audience="privato" aria-pressed="true">
+              <strong>Privato</strong>
+              <span>Un paio per viaggio, esperienza o festa.</span>
+            </button>
+            <button type="button" class="choice" data-audience="evento" aria-pressed="false">
+              <strong>Evento</strong>
+              <span>Matrimonio, festa, addio: più sguardi sullo stesso giorno.</span>
+            </button>
+            <button type="button" class="choice" data-audience="azienda" aria-pressed="false">
+              <strong>Azienda</strong>
+              <span>Retreat, offsite, corporate, fiere. Team Kit da 5 paia.</span>
+            </button>
+          </div>
+          <div id="event-kind-fields" hidden style="margin-top:18px">
+            <p class="eyebrow">Tipo di evento</p>
+            <div class="choice-grid two">
+              <button type="button" class="choice" data-event-kind="matrimonio"><strong>Matrimonio</strong><span>Wedding Kit da 3 paia.</span></button>
+              <button type="button" class="choice" data-event-kind="festa"><strong>Festa</strong><span>Party Kit da 2 paia, o più.</span></button>
+            </div>
+          </div>
+          <div id="company-fields" class="form-grid" hidden style="margin-top:18px">
+            <label>Azienda o ente
+              <input id="company-name" autocomplete="organization" />
+            </label>
+            <label>Tipo di evento
+              <select id="company-event-type">
+                <option value="retreat">Retreat</option>
+                <option value="offsite">Offsite</option>
+                <option value="corporate">Evento corporate</option>
+                <option value="fiera">Fiera</option>
+                <option value="altro">Altro</option>
+              </select>
+            </label>
+            <label>Partecipanti
+              <input id="company-participants" type="number" min="1" />
+            </label>
+          </div>
+        </section>
+
+        <section data-step="2" hidden>
+          <p class="eyebrow">Passo 2</p>
+          <h1>Scegli le date</h1>
+          <p>Seleziona il primo e l’ultimo giorno di utilizzo. La consegna è il giorno prima; il reso il giorno dopo.</p>
+          <div class="calendar-shell">
+            <div class="cal-toolbar">
+              <button type="button" id="cal-prev" aria-label="Mese precedente">‹</button>
+              <strong id="cal-month"></strong>
+              <button type="button" id="cal-next" aria-label="Mese successivo">›</button>
+            </div>
+            <div id="calendar"></div>
+          </div>
+          <div class="delivery-window" id="delivery-window"></div>
+        </section>
+
+        <section data-step="3" hidden>
+          <p class="eyebrow">Passo 3</p>
+          <h1>Quantità e modello</h1>
+          <p id="pairs-help"></p>
+          <div class="qty-row">
+            <button type="button" id="pairs-minus" aria-label="Riduci paia">−</button>
+            <strong id="pairs-value">1</strong>
+            <button type="button" id="pairs-plus" aria-label="Aumenta paia">+</button>
+          </div>
+          <div class="choice-grid two">
+            <button type="button" class="choice" data-model="gen2"><strong>Gen 2</strong><span>Incluso nella tariffa base.</span></button>
+            <button type="button" class="choice" data-model="gen3"><strong>Gen 3</strong><span>Supplemento indicativo 12 € a paio.</span></button>
+          </div>
+          <div style="margin-top:18px">
+            <label class="addon"><input type="checkbox" id="addon-protection" /> <span><strong>Protezione danni · 9 € a paio</strong><br />Opzionale, per il periodo di noleggio.</span></label>
+            <label class="addon"><input type="checkbox" id="addon-case" /> <span><strong>Custodia ricarica extra · 7 € a paio</strong><br />Placeholder: utile se restate fuori tutto il giorno.</span></label>
+            <label class="addon" id="addon-video-wrap"><input type="checkbox" id="addon-video" /> <span><strong>Montaggio video POV · 79 €</strong><br />Per eventi e aziende. Placeholder di prezzo.</span></label>
+          </div>
+          <div id="multi-config" hidden style="margin-top:22px">
+            <h2>Assegna i paia</h2>
+            <p>Facoltativo: indica ruolo e nome per ogni paio.</p>
+            <div id="assignment-list"></div>
+            <label>Nota per album condiviso e consegna
+              <textarea id="album-note" placeholder="Es. raccogliere i video in un unico album, referente in loco…"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section data-step="4" hidden>
+          <p class="eyebrow">Passo 4</p>
+          <h1>Consegna</h1>
+          <p>Li ricevi a casa oppure in un punto di ritiro. Il reso resta incluso.</p>
+          <div class="choice-grid two">
+            <button type="button" class="choice" data-delivery="domicilio"><strong>Domicilio</strong><span>Consegna all’indirizzo indicato.</span></button>
+            <button type="button" class="choice" data-delivery="ritiro"><strong>Punto di ritiro</strong><span>Ritiro in città, dove disponibile.</span></button>
+          </div>
+          <div class="form-grid two" style="margin-top:18px">
+            <label>Nome <input id="first-name" autocomplete="given-name" /></label>
+            <label>Cognome <input id="last-name" autocomplete="family-name" /></label>
+            <label>Email <input id="email" type="email" autocomplete="email" /></label>
+            <label>Telefono <input id="phone" type="tel" autocomplete="tel" /></label>
+          </div>
+          <div id="address-fields" class="form-grid two" style="margin-top:14px">
+            <label style="grid-column:1/-1">Indirizzo <input id="address" autocomplete="street-address" /></label>
+            <label>CAP <input id="cap" inputmode="numeric" autocomplete="postal-code" /></label>
+            <label>Città <input id="city" autocomplete="address-level2" /></label>
+            <label>Provincia <input id="province" maxlength="2" autocomplete="address-level1" /></label>
+          </div>
+          <div id="pickup-fields" hidden style="margin-top:14px">
+            <label>Città o punto di ritiro preferito
+              <input id="pickup-point" placeholder="Es. Milano centro, locker, ufficio" />
+            </label>
+          </div>
+          <label style="margin-top:14px">Note per il corriere
+            <textarea id="delivery-notes"></textarea>
+          </label>
+        </section>
+
+        <section data-step="5" hidden>
+          <p class="eyebrow">Passo 5</p>
+          <h1>Riepilogo</h1>
+          <p>Controlla date, importo indicativo e cauzione. Invierai una pre-prenotazione senza pagamento.</p>
+          <div class="review-box" id="review-box"></div>
+          <label class="addon" style="margin-top:16px">
+            <input type="checkbox" id="terms" />
+            <span>Ho letto i <a href="./termini.html">termini</a> e la <a href="./privacy.html">privacy</a>. Confermo che Ray-Ban e Meta sono marchi dei rispettivi titolari e che LensForADay è un servizio indipendente.</span>
+          </label>
+        </section>
+
+        <section data-step="6" hidden>
+          <div class="confirm-box" id="confirm-box"></div>
+        </section>
+
+        <p class="step-error" id="step-error" hidden role="alert"></p>
+
+        <div class="booking-bar" id="booking-nav">
+          <div class="total">
+            <span>Totale</span>
+            <strong id="summary-mobile-total">—</strong>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btn-back">Indietro</button>
+          <button type="button" class="btn btn-primary" id="btn-next">Continua</button>
+        </div>
+      </div>
+
+      <aside class="summary-card" id="summary-desktop" aria-live="polite"></aside>
+    </main>
+
+    <noscript>
+      <p class="wrap">Per prenotare serve JavaScript. Scrivi a ciao@lensforaday.com.</p>
+    </noscript>
+    <script src="./config.js"></script>
+    <script type="module" src="./src/js/booking.js"></script>
+  </body>
+</html>

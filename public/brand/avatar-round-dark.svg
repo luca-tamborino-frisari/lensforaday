@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <circle cx="512" cy="512" r="512" fill="#0F1F3D"/>
+  <text x="512" y="576" text-anchor="middle" font-family="'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="272" letter-spacing="-9">
+    <tspan font-weight="700" fill="#FFFFFF">L</tspan><tspan font-weight="400" fill="#A9BBD3">F</tspan><tspan font-weight="700" fill="#7DA8DC">D</tspan>
+  </text>
+  <rect x="448" y="636" width="128" height="6" rx="3" fill="#4A7BB7" opacity="0.85"/>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880">
+  <rect width="1600" height="880" fill="#FFFFFF"/>
+  <text x="800" y="432" text-anchor="middle" font-family="'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="152" letter-spacing="-4.6">
+    <tspan font-weight="700" fill="#0F1F3D">Lens</tspan><tspan font-weight="400" fill="#4A5568">ForA</tspan><tspan font-weight="700" fill="#1E4D8C">Day</tspan>
+  </text>
+  <rect x="764" y="484" width="72" height="2.5" rx="1.25" fill="#4A7BB7" opacity="0.6"/>
+  <text x="800" y="542" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="500" letter-spacing="7" fill="#4A5568">SMART GLASSES A NOLEGGIO</text>
+</svg>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="480" viewBox="0 0 1920 480">
+  <rect width="1920" height="480" fill="#0F1F3D"/>
+  <text x="960" y="294" text-anchor="middle" font-family="'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="168" letter-spacing="-5.2">
+    <tspan font-weight="700" fill="#FFFFFF">Lens</tspan><tspan font-weight="400" fill="#A9BBD3">ForA</tspan><tspan font-weight="700" fill="#7DA8DC">Day</tspan>
+  </text>
+</svg>

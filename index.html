@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LensForADay — Smart glasses a noleggio</title>
+    <meta
+      name="description"
+      content="Il tuo occhiale, solo per il tuo momento. Noleggia smart glasses per viaggi, esperienze e feste: scegli le date, li ricevi a casa, li restituisci con il reso incluso."
+    />
+    <meta name="theme-color" content="#0F1F3D" />
+    <link rel="canonical" href="https://lensforaday.com/" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./brand/avatar-square-dark.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="LensForADay" />
+    <meta property="og:title" content="LensForADay — Il tuo occhiale, solo per il tuo momento." />
+    <meta
+      property="og:description"
+      content="I tuoi occhiali quando ti servono. Li ricevi a casa, scegli tu le date, poi li restituisci con il reso incluso."
+    />
+    <meta property="og:url" content="https://lensforaday.com/" />
+    <meta property="og:image" content="https://lensforaday.com/images/hero-venezia.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "LensForADay",
+            "url": "https://lensforaday.com",
+            "logo": "https://lensforaday.com/brand/logo-primary-light.svg",
+            "email": "ciao@lensforaday.com",
+            "description": "Servizio indipendente di noleggio smart glasses."
+          },
+          {
+            "@type": "Service",
+            "name": "Noleggio smart glasses",
+            "provider": { "@type": "Organization", "name": "LensForADay" },
+            "areaServed": "IT",
+            "offers": [
+              { "@type": "Offer", "name": "Weekend", "price": "35", "priceCurrency": "EUR" },
+              { "@type": "Offer", "name": "Settimana", "price": "59", "priceCurrency": "EUR" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Quando arrivano gli occhiali?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Li ricevi a casa il giorno prima dell’inizio del noleggio. Scegli tu le date e programmi quando arrivano."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "LensForADay è affiliato a Ray-Ban o Meta?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Ray-Ban e Meta sono marchi dei rispettivi titolari. LensForADay è un servizio indipendente di noleggio, non affiliato."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="landing-body">
+    <script>document.documentElement.classList.add('js');</script>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="./index.html" aria-label="LensForADay, home">
+          <span class="lens">Lens</span><span class="fora">ForA</span><span class="day">Day</span>
+        </a>
+        <nav class="nav-desktop" aria-label="Principale">
+          <a href="#come-funziona">Come funziona</a>
+          <a href="#prezzi">Prezzi</a>
+          <a href="#aziende">Aziende</a>
+          <a href="#eventi">Eventi</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="btn btn-primary header-cta" href="./prenota.html" data-book>Prenota le date</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-panel" aria-label="Apri il menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="nav-panel" id="nav-panel" data-nav-panel aria-label="Menu mobile">
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#prezzi">Prezzi</a>
+        <a href="#aziende">Aziende</a>
+        <a href="#eventi">Eventi</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="./prenota.html" data-book>Prenota le date</a>
+      </nav>
+    </header>
+
+    <main id="contenuto">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow kicker">Smart glasses a noleggio</p>
+            <h1>Il tuo occhiale, solo per il tuo momento.</h1>
+            <p class="lead">I tuoi occhiali quando ti servono. Li ricevi a casa, scegli tu le date e programmi quando arrivano. Poi li restituisci con il reso incluso.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="./prenota.html" data-book>Prenota le date</a>
+              <a class="btn btn-ghost" href="#come-funziona">Come funziona</a>
+            </div>
+            <ul class="hero-points">
+              <li>Consegna a domicilio il giorno prima dell’inizio</li>
+              <li>Spedizione andata e ritorno inclusa</li>
+              <li>Igienizzazione certificata e reset privacy tra un noleggio e l’altro</li>
+            </ul>
+          </div>
+          <figure class="hero-media">
+            <img
+              fetchpriority="high"
+              src="./images/hero-venezia.webp"
+              srcset="./images/hero-venezia-sm.webp 900w, ./images/hero-venezia.webp 1600w"
+              sizes="(max-width: 760px) 100vw, 46vw"
+              alt="Vista su un canale di Venezia, un momento di viaggio da vivere in prima persona"
+              width="1600"
+              height="1152"
+            />
+            <figcaption class="hero-caption">
+              <strong>Comodità, senza acquisto.</strong>
+              Un paio di smart glasses solo per i giorni che contano.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="come-funziona">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Come funziona</p>
+            <h2>Tre passaggi, nessuna complicazione.</h2>
+            <p>Scegli le date, li ricevi a casa, vivi il momento e restituisci. Il reso è già incluso.</p>
+          </div>
+          <div class="steps">
+            <article class="step-card reveal">
+              <p class="step-num">01</p>
+              <h3>Scegli le date</h3>
+              <p>Indichi il primo e l’ultimo giorno di utilizzo. Programmi tu quando arrivano: la consegna è prevista il giorno prima.</p>
+            </article>
+            <article class="step-card reveal">
+              <p class="step-num">02</p>
+              <h3>Li ricevi a casa</h3>
+              <p>Arrivano igienizzati e pronti all’uso, a domicilio o in un punto di ritiro. Spedizione andata e ritorno inclusa.</p>
+            </article>
+            <article class="step-card reveal">
+              <p class="step-num">03</p>
+              <h3>Vivi e restituisci</h3>
+              <p>Tieni le mani libere e porta a casa il tuo punto di vista. Al termine, il reso è organizzato: non devi pensare a nulla.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-slate" id="momenti">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Per chi è</p>
+            <h2>Viaggi, esperienze, feste.</h2>
+            <p>Smart glasses con fotocamera e audio, senza display. Pensati per i momenti in cui vuoi esserci, non per tenerli sempre con te.</p>
+          </div>
+          <div class="use-grid">
+            <article class="use-card reveal">
+              <img src="./images/viaggi.webp" alt="Borgo costiero italiano visto dall’alto, atmosfera di viaggio" width="1400" height="1008" loading="lazy" />
+              <div class="body">
+                <p class="eyebrow">Viaggi</p>
+                <h3>Il punto di vista del percorso</h3>
+                <p>Città, mare, montagna. Registri ciò che vedi mentre cammini, senza fermarti a impugnare il telefono.</p>
+              </div>
+            </article>
+            <article class="use-card reveal">
+              <img src="./images/esperienze.webp" alt="Pubblico a un concerto, luci di scena sullo sfondo" width="1600" height="1066" loading="lazy" />
+              <div class="body">
+                <p class="eyebrow">Esperienze</p>
+                <h3>Concerti, festival, sport</h3>
+                <p>Resti nel momento. Audio e ripresa dal tuo sguardo, con discrezione e senza display.</p>
+              </div>
+            </article>
+            <article class="use-card reveal">
+              <img src="./images/feste.webp" alt="Festa serale con coriandoli e luci" width="1400" height="934" loading="lazy" />
+              <div class="body">
+                <p class="eyebrow">Feste</p>
+                <h3>La sera, così come l’hai vissuta</h3>
+                <p>Compleanni, serate, ritrovi. Un ricordo condiviso, poi restituisci gli occhiali.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="prezzi">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Prezzi</p>
+            <h2>Chiari, senza sorprese.</h2>
+            <p>Tariffe per un paio. Spedizione andata e ritorno inclusa. La cauzione è una pre-autorizzazione sulla carta, non un addebito immediato.</p>
+          </div>
+          <div class="price-grid">
+            <article class="price-card featured reveal">
+              <p class="eyebrow">Weekend</p>
+              <p class="price">35 € <span>fino a 3 giorni</span></p>
+              <p>Il formato più richiesto per un evento o una fuga breve.</p>
+            </article>
+            <article class="price-card reveal">
+              <p class="eyebrow">Settimana</p>
+              <p class="price">59 € <span>fino a 7 giorni</span></p>
+              <p>Per un viaggio o una settimana di esperienze.</p>
+            </article>
+            <article class="price-card reveal">
+              <p class="eyebrow">Giorno extra</p>
+              <p class="price">12 € <span>oltre il settimo giorno</span></p>
+              <p>Prolunghi solo se ti serve, con la stessa semplicità.</p>
+            </article>
+            <article class="price-card reveal">
+              <p class="eyebrow">Protezione danni</p>
+              <p class="price">9 € <span>opzionale</span></p>
+              <p>Copertura aggiuntiva per il periodo di noleggio.</p>
+            </article>
+          </div>
+          <div class="price-notes reveal">
+            <p><strong>Cauzione 150 €</strong> come pre-autorizzazione sulla carta, rilasciata dopo il reso e il controllo.</p>
+            <p><strong>Spedizione A/R inclusa</strong> in ogni tariffa. Nessun costo nascosto di andata o ritorno.</p>
+            <a class="btn btn-primary" href="./prenota.html" data-book>Prenota le date</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-ice" id="aziende">
+        <div class="wrap split">
+          <div class="reveal">
+            <p class="eyebrow">Aziende</p>
+            <h2>Team Kit per retreat, offsite, fiere.</h2>
+            <p class="lead">I partecipanti riprendono video POV durante l’evento. Un racconto corale, senza troupe invasiva.</p>
+            <p>Team Kit da 5 paia, a partire da 249 €. Configuri i ruoli, raccogli una nota per l’album condiviso e, se serve, aggiungi il montaggio.</p>
+            <img src="./images/aziende.webp" alt="Sala conferenze vuota, pronta per un evento aziendale" width="1400" height="934" loading="lazy" />
+          </div>
+          <form class="form-card reveal" id="quote-form">
+            <p class="eyebrow">Preventivo</p>
+            <h3>Raccontaci l’evento</h3>
+            <div class="form-grid two">
+              <label>Azienda
+                <input name="company" required autocomplete="organization" />
+              </label>
+              <label>Email
+                <input name="email" type="email" required autocomplete="email" />
+              </label>
+              <label>Tipo di evento
+                <select name="eventType">
+                  <option value="retreat">Retreat</option>
+                  <option value="offsite">Offsite</option>
+                  <option value="corporate">Evento corporate</option>
+                  <option value="fiera">Fiera</option>
+                  <option value="altro">Altro</option>
+                </select>
+              </label>
+              <label>Numero di paia
+                <input name="pairs" type="number" min="5" value="5" required />
+              </label>
+              <label>Data inizio
+                <input name="startDate" type="date" />
+              </label>
+              <label>Data fine
+                <input name="endDate" type="date" />
+              </label>
+              <label>Partecipanti
+                <input name="participants" type="number" min="1" />
+              </label>
+              <label>Montaggio video POV
+                <select name="videoEdit">
+                  <option value="no">Non necessario</option>
+                  <option value="si">Sì, vorrei un preventivo</option>
+                </select>
+              </label>
+            </div>
+            <label style="margin-top:14px">Note
+              <textarea name="notes" placeholder="Sede, orari, esigenze particolari"></textarea>
+            </label>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="submit">Richiedi preventivo</button>
+              <a class="btn btn-ghost" href="./prenota.html?per=azienda&kit=team" data-book>Configura il Team Kit</a>
+            </div>
+            <p data-form-status role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="eventi">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Eventi</p>
+            <h2>Matrimoni, feste, addii.</h2>
+            <p>Più paia, più sguardi. Assegni ogni paio a un ruolo e raccogli i video in un album condiviso.</p>
+          </div>
+          <div class="split" style="margin-bottom:28px">
+            <img class="reveal" src="./images/matrimonio.webp" alt="Bouquet e abito da sposa in controluce" width="1600" height="1066" loading="lazy" />
+            <div class="reveal">
+              <p class="eyebrow">Focus matrimoni</p>
+              <h3>Wedding Kit, 3 paia da 129 €</h3>
+              <p>Sposa, testimone, fotografo ospite: tre punti di vista sullo stesso giorno. Ideale per la cerimonia e il ricevimento, senza sostituire il servizio fotografico.</p>
+              <a class="btn btn-primary" href="./prenota.html?per=evento&kit=wedding" data-book>Prenota il Wedding Kit</a>
+            </div>
+          </div>
+          <div class="kit-grid">
+            <article class="kit-card reveal">
+              <p class="eyebrow">Party Kit</p>
+              <h3>2 paia · 79 €</h3>
+              <p>Per feste e addii al celibato o nubilato. Due sguardi, un solo racconto.</p>
+              <a class="btn btn-ghost" href="./prenota.html?per=evento&kit=party" data-book>Scegli il Party Kit</a>
+            </article>
+            <article class="kit-card reveal">
+              <p class="eyebrow">Su misura</p>
+              <h3>Più paia, sconto volume</h3>
+              <p>Da 2 paia applichiamo uno sconto progressivo. Puoi assegnare ruoli e lasciare una nota per la consegna dell’album.</p>
+              <a class="btn btn-ghost" href="./prenota.html?per=evento" data-book>Configura l’evento</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-slate" id="fiducia">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Fiducia</p>
+            <h2>Cura, privacy, tranquillità.</h2>
+            <p>Ogni noleggio segue lo stesso protocollo: igiene, dati, spedizione assicurata.</p>
+          </div>
+          <div class="trust-grid">
+            <article class="trust-card reveal">
+              <h3>Igienizzazione certificata</h3>
+              <p>Ogni paio viene sanificato secondo protocollo prima di partire verso il cliente successivo.</p>
+            </article>
+            <article class="trust-card reveal">
+              <h3>Reset privacy e dati</h3>
+              <p>Tra un noleggio e l’altro cancelliamo account, contenuti e impostazioni. Ricevi gli occhiali puliti, anche nei dati.</p>
+            </article>
+            <article class="trust-card reveal">
+              <h3>Assicurazione spedizione</h3>
+              <p>Andata e ritorno sono assicurati. In caso di disservizio del corriere, ti seguiamo noi.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">FAQ</p>
+            <h2>Domande frequenti</h2>
+          </div>
+          <div class="reveal">
+            <article class="faq-item">
+              <button type="button" aria-expanded="false">Quando arrivano gli occhiali?</button>
+              <div class="faq-panel" hidden>
+                <p>Li ricevi il giorno prima dell’inizio del noleggio, in fascia 9:00–19:00. Scegli tu le date e programmi quando arrivano.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button type="button" aria-expanded="false">Come funziona il reso?</button>
+              <div class="faq-panel" hidden>
+                <p>Il giorno dopo la fine del noleggio è previsto il ritiro o la consegna al punto indicato. La spedizione di ritorno è inclusa.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button type="button" aria-expanded="false">Cos’è la cauzione di 150 €?</button>
+              <div class="faq-panel" hidden>
+                <p>È una pre-autorizzazione sulla carta, non un addebito immediato. Viene rilasciata dopo il reso e il controllo degli occhiali.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button type="button" aria-expanded="false">Cosa succede ai miei video e ai dati?</button>
+              <div class="faq-panel" hidden>
+                <p>Prima della restituzione trasferisci i tuoi contenuti. Tra un noleggio e l’altro eseguiamo il reset di privacy, account e dati.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button type="button" aria-expanded="false">Posso noleggiare più paia?</button>
+              <div class="faq-panel" hidden>
+                <p>Sì, per eventi e aziende. Puoi assegnare i paia a persone o ruoli e richiedere il montaggio video POV.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button type="button" aria-expanded="false">Quando pago?</button>
+              <div class="faq-panel" hidden>
+                <p>In questa fase invii una pre-prenotazione senza pagamento. Ti contattiamo entro 48 ore con disponibilità e link di pagamento.</p>
+              </div>
+            </article>
+            <article class="faq-item">
+              <button type="button" aria-expanded="false">Siete affiliati a Ray-Ban o Meta?</button>
+              <div class="faq-panel" hidden>
+                <p>No. Ray-Ban e Meta sono marchi dei rispettivi titolari. LensForADay è un servizio indipendente di noleggio, non affiliato.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-navy final-cta">
+        <div class="wrap reveal">
+          <p class="eyebrow">Il tuo momento</p>
+          <h2>I tuoi occhiali quando ti servono.</h2>
+          <p class="lead">Scegli le date, ricevili a casa, restituiscili con il reso incluso.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a class="btn btn-light" href="./prenota.html" data-book>Prenota le date</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="wordmark wordmark-dark" href="./index.html" aria-label="LensForADay">
+            <span class="lens">Lens</span><span class="fora">ForA</span><span class="day">Day</span>
+          </a>
+          <p style="margin-top:12px">Smart glasses a noleggio. Il tuo occhiale, solo per il tuo momento.</p>
+        </div>
+        <div>
+          <p class="eyebrow">Contatti</p>
+          <p>ciao@lensforaday.com<br />P. IVA: [da inserire]<br />Sede: [da inserire]<br />REA: [da inserire]</p>
+        </div>
+        <div>
+          <p class="eyebrow">Note legali</p>
+          <p><a href="./privacy.html">Privacy Policy</a><br /><a href="./cookie.html">Cookie Policy</a><br /><a href="./termini.html">Termini</a><br /><a href="./cookie.html" data-open-consent>Preferenze cookie</a></p>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p class="legal-note">Ray-Ban e Meta sono marchi dei rispettivi titolari. LensForADay è un servizio indipendente di noleggio, non affiliato.</p>
+        <p class="legal-note">© 2026 LensForADay. Dati societari in aggiornamento.</p>
+      </div>
+    </footer>
+
+    <div class="mobile-cta">
+      <a class="btn btn-primary" href="./prenota.html" data-book>Prenota le date</a>
+    </div>
+
+    <script src="./config.js"></script>
+    <script type="module" src="./src/js/landing.js"></script>
+  </body>
+</html>
