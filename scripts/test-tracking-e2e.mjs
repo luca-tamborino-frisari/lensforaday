@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import puppeteer from 'puppeteer-core';
 
 const srv = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', '4184', '--strictPort'], {
-  cwd: '/workspace/lensforaday/site-v3',
+  cwd: '/workspace/lensforaday/site-v4',
   stdio: 'ignore',
 });
 

@@ -22,11 +22,11 @@ window.LFD_CONFIG = {
   heroVariants: {
     a: {
       title: 'I tuoi Ray-Ban Meta, solo quando ti servono.',
-      subtitle: 'Smart glasses con fotocamera a noleggio da 35 € il weekend. Consegna e ritiro a casa inclusi.',
+      subtitle: 'Consegna e ritiro a casa inclusi.',
     },
     b: {
-      title: 'Noleggia i Ray-Ban Meta invece di comprarli.',
-      subtitle: 'Da 35 € il weekend invece di 314–449 €. Li ricevi a casa pronti all’uso, reso incluso.',
+      title: 'Noleggia i Ray-Ban Meta per il weekend.',
+      subtitle: 'Li ricevi a casa, reso incluso.',
     },
   },
   prices: {

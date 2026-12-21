@@ -35,7 +35,7 @@ function cardHtml(m, utm) {
         '<div class="product-pricing">' +
           '<div>' +
             '<p class="product-rent"><strong>Da ' + m.weekendPrice + ' €</strong> <span>/ weekend</span></p>' +
-            '<p class="product-retail">Acquisto: ' + m.retailPromo + list + '</p>' +
+            
           '</div>' +
           '<a class="btn btn-primary product-cta" href="' + href + '" data-book data-select-model="' + m.slug + '" data-price="' + m.weekendPrice + '">Noleggia</a>' +
         '</div>' +
