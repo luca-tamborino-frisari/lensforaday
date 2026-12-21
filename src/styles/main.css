@@ -1227,3 +1227,22 @@ textarea {
   padding: 12px 12px;
   font-size: 0.9rem;
 }
+
+/* === v3.2 brand: monogramma LFD + prezzi di ancoraggio su navy === */
+.wordmark{align-items:center}
+.lfd-mark{display:inline-flex;flex:0 0 auto;width:30px;height:30px;margin-right:9px}
+.lfd-mark svg{display:block;width:30px;height:30px}
+@media (max-width:380px){.lfd-mark,.lfd-mark svg{width:28px;height:28px}.lfd-mark{margin-right:8px}}
+/* Contrasto: Calm Azure #4A7BB7 su Deep Navy #0F1F3D = 3,74:1 (AA solo testo grande, visivamente debole).
+   Scelta: numero in Ice Blue #EBF2FA (15,6:1, AAA) + accento Calm Azure come filetto sotto il numero. */
+.anchor-num{font-family:var(--font-display);font-weight:700;color:#EBF2FA;background-image:linear-gradient(#4A7BB7,#4A7BB7);background-repeat:no-repeat;background-size:100% 3px;background-position:0 100%;padding-bottom:4px}
+.compare-col.rent .compare-price.anchor-price{color:#EBF2FA}
+.compare-col.rent .compare-price.anchor-price{display:inline-block;background-image:linear-gradient(#4A7BB7,#4A7BB7);background-repeat:no-repeat;background-size:100% 4px;background-position:0 100%;padding-bottom:6px}
+.anchor-sub{margin:4px 0 16px;color:#EBF2FA!important;font-size:.95rem}
+.anchor-sub .anchor-num{font-size:1.45rem;margin-right:6px}
+.anchor-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;margin:10px 0 14px}
+.anchor-item{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+.anchor-lg{font-size:2.4rem;letter-spacing:-.03em;line-height:1.1}
+.section-navy .anchor-label{color:#EBF2FA;font-size:.95rem}
+.section-navy .btn-ghost{background:transparent;color:#EBF2FA;border:1px solid rgba(235,242,250,.5)}
+.section-navy .btn-ghost:hover{background:rgba(235,242,250,.1);color:#fff}
