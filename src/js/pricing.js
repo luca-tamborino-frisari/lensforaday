@@ -207,3 +207,12 @@ export function defaultPairs(audience) {
   if (audience === 'evento') return 3;
   return 1;
 }
+
+export function resolvePlanValue(state, quote) {
+  if (state.audience === 'azienda') return 249;
+  if (state.audience === 'evento') {
+    return state.eventKind === 'matrimonio' ? 129 : 79;
+  }
+  const days = quote?.days || 0;
+  return days >= 4 ? 59 : 35;
+}

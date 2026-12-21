@@ -8,6 +8,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        prodotti: resolve(__dirname, 'prodotti.html'),
         prenota: resolve(__dirname, 'prenota.html'),
         privacy: resolve(__dirname, 'privacy.html'),
         cookie: resolve(__dirname, 'cookie.html'),

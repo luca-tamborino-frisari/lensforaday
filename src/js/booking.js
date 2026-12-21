@@ -1,3 +1,4 @@
+import { formatSelectedModel, parseModelParam } from './catalog.js';
 import { getConfig } from './config.js';
 import { mountConsentBanner } from './consent.js';
 import { submitLead } from './form.js';
@@ -10,14 +11,16 @@ import {
   formatEUR,
   formatIT,
   parseISODate,
+  resolvePlanValue,
   toISODate,
 } from './pricing.js';
-import { initTracking, track } from './tracking.js';
+import { initTracking, track, trackOnce } from './tracking.js';
+import { captureUtm } from './utm.js';
 
 const STEPS = [
   { id: 1, key: 'audience', label: 'Per chi' },
   { id: 2, key: 'dates', label: 'Date' },
-  { id: 3, key: 'kit', label: 'Quantità' },
+  { id: 3, key: 'kit', label: 'Modello' },
   { id: 4, key: 'delivery', label: 'Consegna' },
   { id: 5, key: 'summary', label: 'Riepilogo' },
   { id: 6, key: 'confirm', label: 'Conferma' },
@@ -33,14 +36,12 @@ const state = {
   endDate: '',
   pairs: 1,
   model: 'gen2',
+  frame: 'wayfarer',
+  preselectedFromUrl: false,
   addons: { protection: false, case: false, video: false },
   assignments: [{ role: '', name: '' }],
   albumNote: '',
-  company: {
-    name: '',
-    eventType: 'retreat',
-    participants: '',
-  },
+  company: { name: '', eventType: 'retreat', participants: '' },
   delivery: {
     method: 'domicilio',
     firstName: '',
@@ -62,19 +63,20 @@ const state = {
 let calendarCursor = earliestStartDate();
 let pickingEnd = false;
 
-function $(selector, root = document) {
-  return root.querySelector(selector);
-}
-
-function $all(selector, root = document) {
-  return [...root.querySelectorAll(selector)];
-}
+const $ = (selector, root = document) => root.querySelector(selector);
+const $all = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 function readQuery() {
   const params = new URLSearchParams(window.location.search);
   const audience = params.get('per');
   const kind = params.get('kit');
-  if (!audience && !kind) return;
+  const rawModel = params.get('model') || params.get('modello');
+  const parsedModel = parseModelParam(rawModel);
+  if (parsedModel) {
+    state.model = parsedModel.gen;
+    state.frame = parsedModel.frame;
+    state.preselectedFromUrl = true;
+  }
   if (['privato', 'evento', 'azienda'].includes(audience)) state.audience = audience;
   if (kind === 'wedding') {
     state.audience = 'evento';
@@ -133,14 +135,36 @@ function setAudience(audience) {
   syncAssignments();
 }
 
+function renderSelectedModelBanner() {
+  const banner = $('#selected-model-banner');
+  if (!banner) return;
+  const show = state.step < 6;
+  banner.hidden = !show;
+  if (!show) return;
+  const label = formatSelectedModel(state.model, state.frame);
+  const priceNote = state.model === 'gen3' ? 'Da 47 € / weekend (+12 € Gen 3)' : 'Da 35 € / weekend';
+  const kicker = state.preselectedFromUrl ? 'Modello selezionato' : 'Modello attuale';
+  banner.innerHTML =
+    '<div>' +
+      '<span class="selected-model-kicker">' + kicker + '</span>' +
+      '<strong>' + label + '</strong>' +
+      '<span class="selected-model-meta">' + priceNote + '</span>' +
+    '</div>' +
+    '<button type="button" class="selected-model-change" data-jump-model>Cambia</button>';
+  banner.querySelector('[data-jump-model]')?.addEventListener('click', () => {
+    state.step = 3;
+    showStep();
+  });
+}
+
 function renderProgress() {
   const list = $('#progress-list');
   list.innerHTML = STEPS.map((step) => {
     const status = step.id < state.step ? 'done' : step.id === state.step ? 'current' : 'todo';
-    return `<li class="progress-item is-${status}"><span>${step.id}</span><em>${step.label}</em></li>`;
+    return '<li class="progress-item is-' + status + '"><span>' + step.id + '</span><em>' + step.label + '</em></li>';
   }).join('');
-  $('#progress-label').textContent = `Passo ${Math.min(state.step, 5)} di 5`;
-  $('#progress-bar').style.width = `${(Math.min(state.step, 5) / 5) * 100}%`;
+  $('#progress-label').textContent = 'Passo ' + Math.min(state.step, 5) + ' di 5';
+  $('#progress-bar').style.width = (Math.min(state.step, 5) / 5) * 100 + '%';
 }
 
 function renderAudience() {
@@ -149,10 +173,8 @@ function renderAudience() {
     btn.classList.toggle('is-selected', active);
     btn.setAttribute('aria-pressed', String(active));
   });
-  const eventFields = $('#event-kind-fields');
-  const companyFields = $('#company-fields');
-  eventFields.hidden = state.audience !== 'evento';
-  companyFields.hidden = state.audience !== 'azienda';
+  $('#event-kind-fields').hidden = state.audience !== 'evento';
+  $('#company-fields').hidden = state.audience !== 'azienda';
   $all('[data-event-kind]').forEach((btn) => {
     const active = btn.dataset.eventKind === state.eventKind;
     btn.classList.toggle('is-selected', active);
@@ -178,9 +200,7 @@ function renderCalendar() {
   const { maxRentalDays } = getConfig();
   const start = parseISODate(state.startDate);
   const end = parseISODate(state.endDate);
-
   $('#cal-month').textContent = monthLabel(first);
-
   const cells = [];
   for (let i = 0; i < startOffset; i += 1) cells.push('<span class="cal-empty"></span>');
   for (let day = 1; day <= daysInMonth; day += 1) {
@@ -190,36 +210,20 @@ function renderCalendar() {
     const isStart = state.startDate === iso;
     const isEnd = state.endDate === iso;
     const inRange = start && end && date > start && date < end;
-    const classes = [
-      'cal-day',
-      disabled ? 'is-disabled' : '',
-      isStart ? 'is-start' : '',
-      isEnd ? 'is-end' : '',
-      inRange ? 'is-range' : '',
-    ]
-      .filter(Boolean)
-      .join(' ');
-    cells.push(
-      `<button type="button" class="${classes}" data-date="${iso}" ${disabled ? 'disabled' : ''} aria-pressed="${isStart || isEnd}">${day}</button>`,
-    );
+    const classes = ['cal-day', disabled ? 'is-disabled' : '', isStart ? 'is-start' : '', isEnd ? 'is-end' : '', inRange ? 'is-range' : ''].filter(Boolean).join(' ');
+    cells.push('<button type="button" class="' + classes + '" data-date="' + iso + '" ' + (disabled ? 'disabled' : '') + ' aria-pressed="' + (isStart || isEnd) + '">' + day + '</button>');
   }
-
-  root.innerHTML = `
-    <div class="cal-weekdays">${WEEKDAYS.map((d) => `<span>${d}</span>`).join('')}</div>
-    <div class="cal-grid">${cells.join('')}</div>
-  `;
-
+  root.innerHTML = '<div class="cal-weekdays">' + WEEKDAYS.map((d) => '<span>' + d + '</span>').join('') + '</div><div class="cal-grid">' + cells.join('') + '</div>';
   const windowInfo = deliveryWindow(state.startDate, state.endDate);
   const box = $('#delivery-window');
   if (!windowInfo) {
-    box.innerHTML = `<p>Seleziona il primo e l’ultimo giorno di utilizzo. Noleggio minimo ${getConfig().minRentalDays} giorni, massimo ${maxRentalDays}.</p>`;
+    box.innerHTML = '<p>Seleziona il primo e l’ultimo giorno di utilizzo. Minimo ' + getConfig().minRentalDays + ' giorni, massimo ' + maxRentalDays + '.</p>';
     return;
   }
-  box.innerHTML = `
-    <p><strong>Utilizzo:</strong> ${formatIT(windowInfo.usageStart)} → ${formatIT(windowInfo.usageEnd)}</p>
-    <p><strong>Consegna prevista:</strong> ${formatIT(windowInfo.arrival)}, fascia 9:00–19:00 (il giorno prima dell’inizio).</p>
-    <p><strong>Reso:</strong> ${formatIT(windowInfo.returnDate)}, ritiro o punto di raccolta. Spedizione A/R inclusa.</p>
-  `;
+  box.innerHTML =
+    '<p><strong>Utilizzo:</strong> ' + formatIT(windowInfo.usageStart) + ' → ' + formatIT(windowInfo.usageEnd) + '</p>' +
+    '<p><strong>Consegna prevista:</strong> ' + formatIT(windowInfo.arrival) + ', fascia 9:00–19:00 (il giorno prima).</p>' +
+    '<p><strong>Reso:</strong> ' + formatIT(windowInfo.returnDate) + ', ritiro o punto di raccolta. Spedizione A/R inclusa.</p>';
 }
 
 function onPickDate(iso) {
@@ -227,7 +231,6 @@ function onPickDate(iso) {
   const earliest = earliestStartDate();
   if (date < earliest) return;
   const { minRentalDays, maxRentalDays } = getConfig();
-
   if (!state.startDate || (state.startDate && state.endDate) || !pickingEnd) {
     state.startDate = iso;
     state.endDate = '';
@@ -235,18 +238,10 @@ function onPickDate(iso) {
   } else {
     let start = parseISODate(state.startDate);
     let end = date;
-    if (end < start) {
-      const tmp = start;
-      start = end;
-      end = tmp;
-    }
+    if (end < start) { const tmp = start; start = end; end = tmp; }
     const days = Math.round((end - start) / 86400000) + 1;
-    if (days < minRentalDays) {
-      end = addDays(start, minRentalDays - 1);
-    }
-    if (days > maxRentalDays) {
-      end = addDays(start, maxRentalDays - 1);
-    }
+    if (days < minRentalDays) end = addDays(start, minRentalDays - 1);
+    if (days > maxRentalDays) end = addDays(start, maxRentalDays - 1);
     state.startDate = toISODate(start);
     state.endDate = toISODate(end);
     pickingEnd = false;
@@ -254,6 +249,10 @@ function onPickDate(iso) {
   persist();
   renderCalendar();
   renderSummary();
+}
+
+function escapeAttr(value) {
+  return String(value || '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 }
 
 function renderKit() {
@@ -266,44 +265,32 @@ function renderKit() {
       : state.audience === 'azienda'
         ? 'Team Kit da 5 paia. Puoi aggiungerne altre in base ai partecipanti.'
         : 'Per eventi: minimo 2 paia. Wedding Kit 3 paia, Party Kit 2 paia.';
-
   $all('[data-model]').forEach((btn) => {
     const active = btn.dataset.model === state.model;
     btn.classList.toggle('is-selected', active);
     btn.setAttribute('aria-pressed', String(active));
   });
-
+  $all('[data-frame]').forEach((btn) => {
+    const active = btn.dataset.frame === state.frame;
+    btn.classList.toggle('is-selected', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
   $('#addon-protection').checked = state.addons.protection;
   $('#addon-case').checked = state.addons.case;
   $('#addon-video').checked = state.addons.video;
   $('#addon-video-wrap').hidden = state.audience === 'privato';
-
   const multi = $('#multi-config');
   multi.hidden = state.audience === 'privato';
   if (state.audience !== 'privato') {
     syncAssignments();
-    $('#assignment-list').innerHTML = state.assignments
-      .map(
-        (item, index) => `
-        <div class="assign-row">
-          <label>Paio ${index + 1}
-            <input type="text" data-assign-role="${index}" value="${escapeAttr(item.role)}" placeholder="Ruolo, es. sposa, testimone, ospite">
-          </label>
-          <label>Nome
-            <input type="text" data-assign-name="${index}" value="${escapeAttr(item.name)}" placeholder="Facoltativo">
-          </label>
-        </div>`,
-      )
-      .join('');
+    $('#assignment-list').innerHTML = state.assignments.map((item, index) =>
+      '<div class="assign-row">' +
+        '<label>Paio ' + (index + 1) + '<input type="text" data-assign-role="' + index + '" value="' + escapeAttr(item.role) + '" placeholder="Ruolo, es. sposa, testimone"></label>' +
+        '<label>Nome<input type="text" data-assign-name="' + index + '" value="' + escapeAttr(item.name) + '" placeholder="Facoltativo"></label>' +
+      '</div>'
+    ).join('');
     $('#album-note').value = state.albumNote;
   }
-}
-
-function escapeAttr(value) {
-  return String(value || '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('"', '&quot;')
-    .replaceAll('<', '&lt;');
 }
 
 function renderDelivery() {
@@ -331,32 +318,26 @@ function renderDelivery() {
   });
 }
 
-function quote() {
-  return calculateQuote(state);
-}
+const quote = () => calculateQuote(state);
 
 function renderSummary() {
   const q = quote();
   const windowInfo = deliveryWindow(state.startDate, state.endDate);
-  const lines = q.lines
-    .map(
-      (line) =>
-        `<li class="${line.muted ? 'is-muted' : ''}"><span>${line.label}</span><strong>${line.amount === 0 ? 'Inclusa' : formatEUR(line.amount)}</strong></li>`,
-    )
-    .join('');
-
-  const html = `
-    <p class="eyebrow">Riepilogo</p>
-    <h2>${formatEUR(q.total)}</h2>
-    <p class="summary-note">Importo indicativo. Nessun pagamento in questa fase.</p>
-    <ul class="summary-lines">${lines || '<li><span>Completa date e quantità</span><strong>—</strong></li>'}</ul>
-    <p class="deposit-note">Cauzione ${formatEUR(q.deposit)} come pre-autorizzazione sulla carta, non addebitata ora. ${q.pairs} ${q.pairs === 1 ? 'paio' : 'paia'} × 150 €.</p>
-    ${
-      windowInfo
-        ? `<p class="summary-dates">Consegna ${formatIT(windowInfo.arrival, { day: 'numeric', month: 'short' })} · Reso ${formatIT(windowInfo.returnDate, { day: 'numeric', month: 'short' })}</p>`
-        : ''
-    }
-  `;
+  const modelLabel = formatSelectedModel(state.model, state.frame);
+  const lines = q.lines.map((line) =>
+    '<li class="' + (line.muted ? 'is-muted' : '') + '"><span>' + line.label + '</span><strong>' + (line.amount === 0 ? 'Inclusa' : formatEUR(line.amount)) + '</strong></li>'
+  ).join('');
+  const datesHtml = windowInfo
+    ? '<p class="summary-dates">Consegna ' + formatIT(windowInfo.arrival, { day: 'numeric', month: 'short' }) + ' · Reso ' + formatIT(windowInfo.returnDate, { day: 'numeric', month: 'short' }) + '</p>'
+    : '';
+  const html =
+    '<p class="eyebrow">Riepilogo</p>' +
+    '<h2>' + formatEUR(q.total) + '</h2>' +
+    '<p class="summary-model">' + modelLabel + '</p>' +
+    '<p class="summary-note">Importo indicativo. Nessun pagamento in questa fase.</p>' +
+    '<ul class="summary-lines">' + (lines || '<li><span>Completa date e quantità</span><strong>—</strong></li>') + '</ul>' +
+    '<p class="deposit-note">Cauzione ' + formatEUR(q.deposit) + ' come pre-autorizzazione sulla carta, non addebitata ora. ' + q.pairs + ' ' + (q.pairs === 1 ? 'paio' : 'paia') + ' × 150 €.</p>' +
+    datesHtml;
   $('#summary-desktop').innerHTML = html;
   $('#summary-mobile-total').textContent = q.days ? formatEUR(q.total) : '—';
   $('#review-box').innerHTML = html;
@@ -364,16 +345,12 @@ function renderSummary() {
 
 function renderConfirm() {
   const box = $('#confirm-box');
-  if (!state.submitted) {
-    box.innerHTML = '';
-    return;
-  }
-  box.innerHTML = `
-    <p class="eyebrow">Pre-prenotazione inviata</p>
-    <h2>Ti contattiamo entro 48 ore.</h2>
-    <p>Abbiamo registrato la richiesta <strong>${state.reference}</strong>. Non è stato effettuato alcun pagamento: riceverai un link per confermare disponibilità e saldo.</p>
-    <a class="btn btn-primary" href="./index.html">Torna alla home</a>
-  `;
+  if (!state.submitted) { box.innerHTML = ''; return; }
+  box.innerHTML =
+    '<p class="eyebrow">Pre-prenotazione inviata</p>' +
+    '<h2>Ti contattiamo entro 48 ore.</h2>' +
+    '<p>Richiesta <strong>' + state.reference + '</strong> registrata per <strong>' + formatSelectedModel(state.model, state.frame) + '</strong>. Nessun pagamento effettuato: riceverai un link per confermare disponibilità e saldo.</p>' +
+    '<a class="btn btn-primary" href="./index.html">Torna alla home</a>';
 }
 
 function showStep() {
@@ -384,6 +361,7 @@ function showStep() {
   document.querySelector('.booking-layout')?.classList.toggle('is-complete', state.step === 6);
   $('#btn-back').hidden = state.step === 1 || state.step === 6;
   $('#btn-next').textContent = state.step === 5 ? 'Invia pre-prenotazione' : 'Continua';
+  renderSelectedModelBanner();
   renderProgress();
   renderAudience();
   renderCalendar();
@@ -393,7 +371,12 @@ function showStep() {
   renderConfirm();
   persist();
   if (state.step < 6) {
-    track('InitiateCheckout', { step: STEPS[state.step - 1].key, audience: state.audience });
+    track('BookingStep', {
+      step: STEPS[state.step - 1].key,
+      step_number: state.step,
+      audience: state.audience,
+      model: state.frame + '-' + state.model,
+    });
   }
   window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
@@ -415,7 +398,6 @@ function validateStep() {
   const error = $('#step-error');
   error.hidden = true;
   error.textContent = '';
-
   if (state.step === 1) {
     if (state.audience === 'azienda' && !$('#company-name').value.trim()) {
       error.textContent = 'Inserisci il nome dell’azienda o dell’ente.';
@@ -426,15 +408,11 @@ function validateStep() {
     state.company.eventType = $('#company-event-type').value;
     state.company.participants = $('#company-participants').value.trim();
   }
-
-  if (state.step === 2) {
-    if (!state.startDate || !state.endDate) {
-      error.textContent = 'Seleziona il primo e l’ultimo giorno di utilizzo.';
-      error.hidden = false;
-      return false;
-    }
+  if (state.step === 2 && (!state.startDate || !state.endDate)) {
+    error.textContent = 'Seleziona il primo e l’ultimo giorno di utilizzo.';
+    error.hidden = false;
+    return false;
   }
-
   if (state.step === 4) {
     collectDelivery();
     const d = state.delivery;
@@ -459,7 +437,6 @@ function validateStep() {
       return false;
     }
   }
-
   if (state.step === 5) {
     state.terms = $('#terms').checked;
     if (!state.terms) {
@@ -468,7 +445,6 @@ function validateStep() {
       return false;
     }
   }
-
   return true;
 }
 
@@ -486,6 +462,8 @@ async function submitBooking() {
     returnDate: windowInfo ? toISODate(windowInfo.returnDate) : '',
     pairs: state.pairs,
     model: state.model,
+    frame: state.frame,
+    modelLabel: formatSelectedModel(state.model, state.frame),
     addons: state.addons,
     assignments: state.assignments,
     albumNote: state.albumNote,
@@ -498,26 +476,34 @@ async function submitBooking() {
   try {
     await submitLead(payload);
     state.submitted = true;
-    state.reference = `LFD-${Date.now().toString().slice(-8)}`;
+    state.reference = 'LFD-' + String(Date.now()).slice(-6);
     state.step = 6;
     sessionStorage.removeItem('lfd_booking');
-    track('Lead', { content_name: 'pre-prenotazione', value: q.total, currency: 'EUR' });
+    const planValue = resolvePlanValue(state, q);
+    trackOnce('prenota:Lead:' + state.reference, 'Lead', {
+      content_name: 'pre-prenotazione',
+      content_category: state.audience,
+      model: state.frame + '-' + state.model,
+      value: planValue,
+      currency: 'EUR',
+      pairs: state.pairs,
+      estimated_total: q.total,
+    });
     showStep();
   } catch (error) {
-    const box = $('#step-error');
-    box.hidden = false;
-    box.textContent = error.message;
+    const err = $('#step-error');
+    err.textContent = error.message || 'Errore di invio. Riprova tra poco.';
+    err.hidden = false;
   } finally {
     $('#btn-next').disabled = false;
   }
 }
 
-function bind() {
+function bindEvents() {
   $all('[data-audience]').forEach((btn) => {
     btn.addEventListener('click', () => {
       setAudience(btn.dataset.audience);
       renderAudience();
-      renderKit();
       renderSummary();
       persist();
     });
@@ -525,19 +511,11 @@ function bind() {
   $all('[data-event-kind]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.eventKind = btn.dataset.eventKind;
-      if (state.audience === 'evento') {
-        state.pairs = state.eventKind === 'festa' ? 2 : 3;
-        syncAssignments();
-      }
+      if (state.audience === 'evento') state.pairs = state.eventKind === 'matrimonio' ? 3 : 2;
       renderAudience();
-      renderKit();
       renderSummary();
+      persist();
     });
-  });
-
-  $('#calendar').addEventListener('click', (event) => {
-    const btn = event.target.closest('[data-date]');
-    if (btn) onPickDate(btn.dataset.date);
   });
   $('#cal-prev').addEventListener('click', () => {
     calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() - 1, 1);
@@ -547,81 +525,85 @@ function bind() {
     calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + 1, 1);
     renderCalendar();
   });
-
+  $('#calendar').addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-date]');
+    if (!btn || btn.disabled) return;
+    onPickDate(btn.dataset.date);
+  });
   $('#pairs-minus').addEventListener('click', () => {
     state.pairs = Math.max(minPairs(), state.pairs - 1);
-    syncAssignments();
     renderKit();
     renderSummary();
+    persist();
   });
   $('#pairs-plus').addEventListener('click', () => {
     state.pairs = Math.min(maxPairs(), state.pairs + 1);
-    syncAssignments();
     renderKit();
     renderSummary();
+    persist();
   });
   $all('[data-model]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.model = btn.dataset.model;
       renderKit();
+      renderSelectedModelBanner();
       renderSummary();
+      persist();
     });
   });
-  $('#addon-protection').addEventListener('change', (event) => {
-    state.addons.protection = event.target.checked;
-    renderSummary();
-  });
-  $('#addon-case').addEventListener('change', (event) => {
-    state.addons.case = event.target.checked;
-    renderSummary();
-  });
-  $('#addon-video').addEventListener('change', (event) => {
-    state.addons.video = event.target.checked;
-    renderSummary();
-  });
-  $('#assignment-list').addEventListener('input', (event) => {
-    const role = event.target.dataset.assignRole;
-    const name = event.target.dataset.assignName;
-    if (role != null) state.assignments[Number(role)].role = event.target.value;
-    if (name != null) state.assignments[Number(name)].name = event.target.value;
-  });
-  $('#album-note').addEventListener('input', (event) => {
-    state.albumNote = event.target.value;
-  });
-
-  $all('[data-delivery]').forEach((btn) => {
+  $all('[data-frame]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      collectDelivery();
-      state.delivery.method = btn.dataset.delivery;
-      renderDelivery();
+      state.frame = btn.dataset.frame;
+      renderKit();
+      renderSelectedModelBanner();
+      renderSummary();
+      persist();
     });
   });
-
-  $('#btn-back').addEventListener('click', () => {
-    if (state.step === 4) collectDelivery();
-    state.step = Math.max(1, state.step - 1);
-    showStep();
+  $('#addon-protection').addEventListener('change', (e) => { state.addons.protection = e.target.checked; renderSummary(); persist(); });
+  $('#addon-case').addEventListener('change', (e) => { state.addons.case = e.target.checked; renderSummary(); persist(); });
+  $('#addon-video').addEventListener('change', (e) => { state.addons.video = e.target.checked; renderSummary(); persist(); });
+  $('#assignment-list').addEventListener('input', (event) => {
+    const roleIdx = event.target.dataset.assignRole;
+    const nameIdx = event.target.dataset.assignName;
+    if (roleIdx !== undefined) state.assignments[Number(roleIdx)].role = event.target.value;
+    if (nameIdx !== undefined) state.assignments[Number(nameIdx)].name = event.target.value;
+    persist();
   });
-  $('#btn-next').addEventListener('click', async () => {
+  $('#album-note').addEventListener('input', (e) => { state.albumNote = e.target.value; persist(); });
+  $all('[data-delivery]').forEach((btn) => {
+    btn.addEventListener('click', () => { state.delivery.method = btn.dataset.delivery; renderDelivery(); persist(); });
+  });
+  $('#btn-back').addEventListener('click', () => { if (state.step > 1) { state.step -= 1; showStep(); } });
+  $('#btn-next').addEventListener('click', () => {
     if (!validateStep()) return;
-    if (state.step === 5) {
-      await submitBooking();
-      return;
-    }
+    if (state.step === 5) { submitBooking(); return; }
     state.step += 1;
     showStep();
+  });
+  $('#summary-mobile-toggle').addEventListener('click', () => {
+    const panel = $('#summary-desktop');
+    const open = panel.classList.toggle('is-open');
+    $('#summary-mobile-toggle').setAttribute('aria-expanded', String(open));
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  captureUtm();
   mountConsentBanner();
   initTracking();
   restore();
   readQuery();
-  if (state.startDate) calendarCursor = parseISODate(state.startDate) || earliestStartDate();
-  else calendarCursor = earliestStartDate();
-  syncAssignments();
-  bind();
+  bindEvents();
   showStep();
-  track('ViewContent', { content_name: 'booking' });
+  trackOnce(
+    'prenota:InitiateCheckout',
+    'InitiateCheckout',
+    {
+      content_name: 'prenota',
+      content_category: state.audience || 'privato',
+      model: state.frame + '-' + state.model,
+    },
+    { queueUntilConsent: true },
+  );
 });

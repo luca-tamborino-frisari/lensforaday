@@ -1,13 +1,17 @@
+import { resolveHeroVariant } from './config.js';
 import { mountConsentBanner } from './consent.js';
-import { initTracking, track } from './tracking.js';
+import { initTracking, track, trackOnce } from './tracking.js';
 import { submitLead } from './form.js';
+import { captureUtm, decorateBookingLinks, populateUtmHiddenFields } from './utm.js';
 
-function bookingUrl(params = {}) {
-  const url = new URL('./prenota.html', window.location.href);
-  Object.entries(params).forEach(([key, value]) => {
-    if (value) url.searchParams.set(key, value);
-  });
-  return url.pathname + url.search;
+function initHeroVariant() {
+  const variant = resolveHeroVariant();
+  const titleEl = document.querySelector('[data-hero-title]');
+  const subEl = document.querySelector('[data-hero-subtitle]');
+  if (titleEl && variant.title) titleEl.textContent = variant.title;
+  if (subEl && variant.subtitle) subEl.textContent = variant.subtitle;
+  document.documentElement.dataset.heroVariant = variant.key;
+  return variant.key;
 }
 
 function initNav() {
@@ -48,13 +52,14 @@ function initReveal() {
   nodes.forEach((node) => observer.observe(node));
   window.setTimeout(() => {
     nodes.forEach((node) => node.classList.add('is-in'));
-  }, 1800);
+  }, 1500);
 }
 
 function initFaq() {
   document.querySelectorAll('.faq-item').forEach((item) => {
     const button = item.querySelector('button');
     const panel = item.querySelector('.faq-panel');
+    if (!button || !panel) return;
     button.addEventListener('click', () => {
       const open = item.classList.toggle('is-open');
       button.setAttribute('aria-expanded', String(open));
@@ -63,46 +68,75 @@ function initFaq() {
   });
 }
 
-function initQuoteForm() {
+function initQuoteForm(utm) {
   const form = document.querySelector('#quote-form');
   if (!form) return;
+  populateUtmHiddenFields(form, utm);
   const status = form.querySelector('[data-form-status]');
+  let submitting = false;
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (submitting) return;
     const data = Object.fromEntries(new FormData(form).entries());
     if (!data.company || !data.email || !data.pairs) {
       status.textContent = 'Compila azienda, email e numero di paia.';
       return;
     }
+    submitting = true;
     status.textContent = 'Invio in corso…';
     try {
       await submitLead({ type: 'preventivo-azienda', ...data });
-      track('Lead', { content_name: 'preventivo-azienda' });
+      const pairs = Number(data.pairs) || 5;
+      track('Contact', {
+        content_name: 'preventivo-azienda',
+        content_category: 'azienda',
+        value: 249,
+        currency: 'EUR',
+        pairs,
+      });
+      track('Lead_B2B', { content_name: 'preventivo-azienda', pairs, value: 249, currency: 'EUR' });
       form.reset();
+      populateUtmHiddenFields(form, utm);
       status.textContent = 'Richiesta ricevuta. Ti ricontattiamo entro 48 ore con una proposta.';
     } catch (error) {
       status.textContent = error.message;
+    } finally {
+      submitting = false;
     }
   });
 }
 
-function initCtas() {
-  document.querySelectorAll('[data-book]').forEach((el) => {
+function initProductCards() {
+  document.querySelectorAll('[data-select-model]').forEach((el) => {
     el.addEventListener('click', () => {
-      track('InitiateCheckout', { content_name: 'cta', step: 'entry' });
+      const model = el.dataset.selectModel || '';
+      if (!model) return;
+      track('AddToCart', {
+        content_name: model,
+        content_category: 'rental-model',
+        value: Number(el.dataset.price || 35),
+        currency: 'EUR',
+        source: 'home',
+      });
     });
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const utm = captureUtm();
   mountConsentBanner();
   initTracking();
+  const heroVariant = initHeroVariant();
+  decorateBookingLinks(document, utm);
   initNav();
   initReveal();
   initFaq();
-  initQuoteForm();
-  initCtas();
-  track('ViewContent', { content_name: 'landing', content_category: 'rental' });
+  initQuoteForm(utm);
+  initProductCards();
+  trackOnce(
+    'landing:ViewContent',
+    'ViewContent',
+    { content_name: 'landing', content_category: 'rental', hero_variant: heroVariant },
+    { queueUntilConsent: true },
+  );
 });
-
-export { bookingUrl };
