@@ -1,26 +1,16 @@
-# Crediti e Licenze Immagini — LensForADay (v3)
+# Image credits — LensForADay v4
 
-Tutte le immagini usate in v3 sono **fotografie reali da stock** con licenza commerciale libera (zero immagini generate con AI, zero foto ufficiali Ray-Ban o Meta, zero loghi visibili di terzi).
+**Foto prodotto Ray-Ban Meta: uso temporaneo solo anteprima, da sostituire o licenziare prima del lancio.** Titolare: EssilorLuxottica (Ray-Ban), prodotto in partnership con Meta. Fonte: ray-ban.com (CDN ufficiale images.ray-ban.com), vista tre quarti "qt", sfondo trasparente composto su #F5F5F5 senza alterare il prodotto.
 
-## Foto prodotto & hero occhiali (Pexels License — uso commerciale gratuito, attribuzione non obbligatoria ma documentata)
+| Modello sito | File | Pagina prodotto | URL immagine | Titolare |
+|---|---|---|---|---|
+| Wayfarer (Gen 2) Shiny Black, lenti G-15 Green | public/images/meta-wayfarer-gen2.webp, meta-wayfarer-gen2-sm.webp | https://www.ray-ban.com/usa/electronics/RW4012ray-ban%20meta%20gen%202%20wayfarer-black/8056262721339 | https://images.ray-ban.com/is/image/RayBan/8056262721339__STD__shad__qt.png?wid=1600&fmt=png-alpha | EssilorLuxottica / Meta |
+| Skyler (Gen 2) Shiny Black | public/images/meta-skyler-gen2.webp, meta-skyler-gen2-sm.webp | https://www.ray-ban.com/usa/electronics/RW4014ray-ban%20meta%20gen%202%20skyler-black/8056262721223 | https://images.ray-ban.com/is/image/RayBan/8056262721223__STD__shad__qt.png?wid=1600&fmt=png-alpha | EssilorLuxottica / Meta |
+| Headliner (Gen 2) Shiny Black, lenti Clear/Sapphire | public/images/meta-headliner-gen2.webp, meta-headliner-gen2-sm.webp | https://www.ray-ban.com/usa/electronics/RW4013ray-ban%20meta%20gen%202%20headliner-black/8056262721315 | https://images.ray-ban.com/is/image/RayBan/8056262721315__STD__shad__qt.png?wid=1600&fmt=png-alpha | EssilorLuxottica / Meta |
+| Wayfarer (Gen 3) Matte Black, lenti Grey | public/images/meta-wayfarer-gen3.webp, meta-wayfarer-gen3-sm.webp | https://www.ray-ban.com/usa/electronics/RW4011ray-ban%20meta%20gen%203%20wayfarer-black/8056262992661 | https://images.ray-ban.com/is/image/RayBan/8056262992661__STD__shad__qt.png?wid=1600&fmt=png-alpha | EssilorLuxottica / Meta |
+| Aviator (Gen 3) Shiny Black, lenti Clear/Green | public/images/meta-aviator-gen3.webp, meta-aviator-gen3-sm.webp | https://www.ray-ban.com/usa/electronics/RW4016ray-ban%20meta%20gen%203%20aviator-black/8056266259852 | https://images.ray-ban.com/is/image/RayBan/8056266259852__STD__shad__qt.png?wid=1600&fmt=png-alpha | EssilorLuxottica / Meta |
+| Wayfarer (Gen 1) Shiny Black, lenti G-15 Green | public/images/meta-wayfarer-gen1.webp, meta-wayfarer-gen1-sm.webp | https://www.ray-ban.com/usa/electronics/RW4006ray-ban%20%7C%20meta%20wayfarer-black/8056597988377 | https://images.ray-ban.com/is/image/RayBan/8056597988377__STD__shad__qt.png?wid=1600&fmt=png-alpha | EssilorLuxottica / Meta |
 
-| File locale | Uso | Fonte Pexels | Licenza | Note marchi |
-| --- | --- | --- | --- | --- |
-| `public/images/stock-hero-travel.webp` | Hero home (viaggio) | https://www.pexels.com/photo/a-woman-in-sunglasses-and-white-shirt-standing-on-the-beach-at-sunset-28029536/ | Pexels License (free commercial) | Nessun logo visibile |
-| `public/images/stock-wayfarer.webp` | Wayfarer (Gen 1/2/3) & confronto | https://www.pexels.com/photo/stylish-black-sunglasses-on-soft-white-fabric-28843756/ | Pexels License (free commercial) | Montatura generica senza loghi |
-| `public/images/stock-skyler.webp` | Skyler (Gen 2) | https://www.pexels.com/photo/close-up-shot-of-black-framed-sunglasses-5465837/ | Pexels License (free commercial) | Montatura generica senza loghi |
-| `public/images/stock-headliner.webp` | Headliner (Gen 2) | https://www.pexels.com/photo/stylish-sunglasses-on-white-surface-6253858/ | Pexels License (free commercial) | Montatura generica senza loghi |
-| `public/images/stock-aviator.webp` | Aviator (Gen 3) | https://www.pexels.com/photo/stylish-blue-aviator-sunglasses-on-white-background-32677214/ | Pexels License (free commercial) | Montatura generica senza loghi |
+Le foto lifestyle e delle occasioni (stock-*.webp, viaggi, matrimonio, feste, aziende) restano stock con licenza libera (Pexels/Unsplash).
 
-## Foto occasioni lifestyle (Unsplash License — uso commerciale gratuito)
-
-| File locale | Uso | Fonte Unsplash | Licenza |
-| --- | --- | --- | --- |
-| `public/images/viaggi.webp` | Occasione Viaggi | https://unsplash.com/photos/1516483638261-f4dbaf036963 | Unsplash License |
-| `public/images/matrimonio.webp` | Occasione Matrimoni | https://unsplash.com/photos/1519741497674-611481863552 | Unsplash License |
-| `public/images/feste.webp` | Occasione Feste & Concerti | https://unsplash.com/photos/1492684223066-81342ee5ff30 | Unsplash License |
-| `public/images/aziende.webp` | Occasione Retreat & Aziende | https://unsplash.com/photos/1511578314322-379afb476865 | Unsplash License |
-
-## Nota legale sui marchi
-Le foto di prodotto rappresentano **montature equivalenti dimostrative** tratte da stock con licenza commerciale libera, per evitare violazioni di copyright/marchi su foto ufficiali Ray-Ban® / Meta®. Sul sito sono presenti sia la nota descrittiva sotto il catalogo sia il disclaimer completo:
-> Ray-Ban e Meta sono marchi dei rispettivi titolari. LensForADay è un servizio di noleggio indipendente, non affiliato né approvato da EssilorLuxottica o Meta.
+Disclaimer marchi: Ray-Ban e Meta sono marchi dei rispettivi titolari. LensForADay è un servizio di noleggio indipendente, non affiliato né approvato da EssilorLuxottica o Meta.
